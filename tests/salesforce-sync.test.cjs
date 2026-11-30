@@ -7,6 +7,7 @@ const { Module } = require('@nestjs/common');
 const { NestFactory } = require('@nestjs/core');
 const { ConfigService } = require('@nestjs/config');
 const { PrismaClient } = require('@prisma/client');
+const { createPostgresAdapter } = require('../dist/prisma-adapter');
 const { AuthMiddleware } = require('../dist/auth/auth.middleware');
 const { SalesforceSyncController } = require('../dist/salesforce-sync/salesforce-sync.controller');
 const { SalesforceSyncService } = require('../dist/salesforce-sync/salesforce-sync.service');
@@ -125,7 +126,7 @@ test('real JWT endpoint and database: metadata, idempotency, null clears, rollba
     const url = new URL(testUrl);
     assert.ok(['127.0.0.1', 'localhost'].includes(url.hostname));
     assert.match(url.pathname, /_test$/);
-    const db = new PrismaClient({ datasources: { db: { url: testUrl } } });
+    const db = new PrismaClient({ adapter: createPostgresAdapter(testUrl) });
     t.after(() => db.$disconnect());
     const id = randomUUID();
     await db.client.create({ data: { id, name: 'Synthetic sync client', codeName: 'KEEP', status: 'INACTIVE' } });

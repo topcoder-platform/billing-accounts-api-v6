@@ -6,6 +6,7 @@ const { Module, ValidationPipe } = require("@nestjs/common");
 const { NestFactory } = require("@nestjs/core");
 const { SwaggerModule, DocumentBuilder } = require("@nestjs/swagger");
 const { PrismaClient } = require("@prisma/client");
+const { createPostgresAdapter } = require("../dist/prisma-adapter");
 const { ClientsController } = require("../dist/clients/clients.controller");
 const { ClientsService } = require("../dist/clients/clients.service");
 const {
@@ -228,7 +229,7 @@ test(
       url.pathname.endsWith("_test"),
       "Requires disposable database ending in _test",
     );
-    const db = new PrismaClient({ datasourceUrl: url.toString() });
+    const db = new PrismaClient({ adapter: createPostgresAdapter(url.toString()) });
     const summaries = [];
     const app = await createApp(db, summaries);
     const clientIds = [];
