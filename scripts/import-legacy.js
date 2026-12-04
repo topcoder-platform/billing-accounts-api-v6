@@ -3,7 +3,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const client_1 = require("@prisma/client");
 const fs = require("fs");
 const path = require("path");
-const prisma = new client_1.PrismaClient();
+const { createPostgresAdapter } = require("../dist/prisma-adapter");
+const prisma = new client_1.PrismaClient({ adapter: createPostgresAdapter(process.env.DATABASE_URL) });
 function toBool(v) {
     if (v === undefined || v === null || v === '')
         return undefined;
