@@ -15,5 +15,13 @@
   "branch": "develop",
   "images": {
     "billing-accounts-api-v6": "billing-accounts-api-v6"
+  },
+  "imageUsers": {
+    "billing-accounts-api-v6": "10001:10001"
+  },
+  "devJwtParameters": {
+    "billing-accounts-api-v6": [
+      "/config/common/global-appvar/JWT_ISSUER_POLICIES"
+    ]
   }
 }
