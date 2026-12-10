@@ -341,3 +341,7 @@ suites together with `node --test --test-concurrency=1 tests/*.test.cjs` against
 a fresh local `*_test` database, because the Salesforce sync suite asserts
 whole-database scan counts. JWT fixtures use a secret of at least 32 bytes and
 distinguish authentication failures (401) from authorization failures (403).
+
+## Production technical and security runbook
+
+[Service overview and runbook contents](docs/runbook-01-service-overview.md)
