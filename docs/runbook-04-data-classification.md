@@ -1,5 +1,11 @@
 # billing-accounts-api-v6 — Data flow and classification
 
+## Personally identifiable information (PII)
+
+**Contact details.** Salesforce account metadata in the Client table includes billing street, city, state, postal code, country and phone. Treat these as PII when they identify a named contact or a sole proprietor. [schema.prisma](../prisma/schema.prisma)
+
+**Member-linked records.** Billing-account access rows contain user IDs. The member lookup can resolve them to handles for display. Restrict grants and any financial extract that links an identifiable member to an account or payment. [members-lookup.service.ts](../src/common/members-lookup.service.ts)
+
 ## Data in motion
 
 Resolve the billing account and validate the typed external reference and amount. Lock operations reserve challenge funds within the available budget. Consumption for a challenge replaces its matching lock. Engagement consumption can append a line item. Read back entries by reference before deciding whether to retry a timed-out write.
